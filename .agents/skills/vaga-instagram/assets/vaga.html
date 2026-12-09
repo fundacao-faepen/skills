@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Vaga de estágio FAEPEN</title>
+<style>
+  :root {
+    --light: #dcf4e1;
+    --accent: #72a97c;
+    --middle: #477d57;
+    --dark: #0b472e;
+    --deep: #062b20;
+    --ink: #082416;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { width: 1080px; font-family: Arial, sans-serif; color: var(--ink); }
+  .art {
+    width: 1080px; height: 1350px; position: relative; overflow: hidden;
+    isolation: isolate; background: radial-gradient(ellipse at 26% 44%, #eefaf0, var(--light) 72%);
+  }
+  .story .art { height: 1920px; }
+  .shapes, .foreground { position: absolute; width: 100%; height: 100%; inset: 0; }
+  .portrait { position: absolute; inset: 0; width: 100%; height: auto; }
+  .story .portrait {
+    top: 235px; right: -80px; left: auto;
+    mask-image: linear-gradient(black 79%, transparent 91%);
+  }
+  .content { position: absolute; top: 132px; left: 64px; width: 562px; }
+  .story .content { top: 215px; }
+  .kicker { font-size: 45px; margin: 0; letter-spacing: .025em; }
+  hr { width: 108px; border: 0; border-top: 3px solid var(--ink); margin: 32px 0 56px; }
+  h1 { font-size: 90px; line-height: .97; letter-spacing: -.045em; margin: 0 0 52px; }
+  .company { font-size: 38px; font-weight: 700; margin: 0 0 13px; }
+  .place { display: flex; gap: 16px; align-items: center; font-size: 33px; }
+  .place svg { width: 34px; height: 40px; }
+  .details { display: grid; gap: 41px; }
+  .story .details { gap: 55px; }
+  .item { display: grid; grid-template-columns: 92px 1fr; gap: 34px; align-items: start; }
+  .item svg { width: 88px; height: 76px; }
+  .item p { margin: 0; font-size: 30px; line-height: 1.16; overflow-wrap: break-word; }
+  .item strong { display: block; margin-top: 7px; line-height: 1.19; font-size: 32px; }
+  .footer { position: absolute; bottom: 49px; left: 50%; translate: -50% 0; }
+  .footer img { display: block; width: 360px; }
+  .story .footer { bottom: 166px; }
+  .lista .content { width: 895px; }
+  .lista .portrait, .lista .shapes { display: none; }
+</style>
+</head>
+<body class="{{FORMATO}}">
+<main class="art">
+  <svg class="shapes" viewBox="0 0 1080 1350" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="diagonal" x2="0" y2="1">
+        <stop style="stop-color:var(--accent)"/><stop offset="1" style="stop-color:var(--middle)"/>
+      </linearGradient>
+      <linearGradient id="right">
+        <stop style="stop-color:var(--dark)"/><stop offset="1" style="stop-color:var(--deep)"/>
+      </linearGradient>
+      <pattern id="grid" width="38" height="38" patternUnits="userSpaceOnUse">
+        <path d="M38 0H0V38" fill="none" stroke="white" stroke-opacity=".22"/>
+      </pattern>
+    </defs>
+    <path d="M690 0H1080V330H559Q523 330 525 296Q525 287 531 277Z" fill="url(#diagonal)"/>
+    <path d="M913 0H1080V628L765 544Q710 532 736 488Z" fill="url(#right)"/>
+    <path d="M914 0H1080V628L765 544Q710 532 736 488Z" fill="url(#grid)"/>
+    <path d="M851 180L1080 330V1020L590 850Q556 833 570 804Z" fill="url(#diagonal)"/>
+  </svg>
+  <img class="portrait" src="{{RETRATO}}" alt="">
+  <svg class="foreground" viewBox="0 0 1080 1350" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M1080 974L566 1178L557 1350H1080Z" fill="url(#diagonal)"/>
+    <path d="M1080 1088L803 1175Q786 1180 767 1180H295Q266 1180 242 1198L34 1350H1080Z" fill="url(#right)"/>
+  </svg>
+  <section class="content">
+    <p class="kicker">{{TITULO}}</p>
+    <hr>
+    <h1>{{FUNCAO}}</h1>
+    <p class="company">{{CONCEDENTE}}</p>
+    <div class="place">
+      <svg viewBox="0 0 36 42" fill="none" stroke="currentColor" stroke-width="3.5" aria-hidden="true"><path d="M33 17c0 8-15 22-15 22S3 25 3 17a15 15 0 0 1 30 0Z"/><circle cx="18" cy="16" r="5"/></svg>
+      <span>{{LOCAL}}</span>
+    </div>
+    <hr>
+    <div class="details">
+      <div class="item">
+        <svg viewBox="0 0 96 78" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 29 44-21 44 21-44 21Zm14 8v24c16 13 44 13 60 0V36m13-7v26"/></svg>
+        <p>{{ROTULO_CURSOS}}<strong>{{CURSOS}}</strong></p>
+      </div>
+      <div class="item">
+        <svg viewBox="0 0 96 78" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round" aria-hidden="true"><path d="m10 24 53-17q10-3 12 8l2 8"/><rect x="6" y="23" width="77" height="49" rx="8"/><rect x="66" y="40" width="24" height="15" rx="6"/></svg>
+        <p>{{ROTULO_BOLSA}}<strong>{{BOLSA}}</strong></p>
+      </div>
+      <div class="item">
+        <svg viewBox="0 0 96 78" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" aria-hidden="true"><circle cx="45" cy="39" r="35"/><path d="M45 19v21l16 8"/></svg>
+        <p>Horário<strong>{{HORARIO}}</strong></p>
+      </div>
+      {{UNIDADES}}
+    </div>
+  </section>
+  <footer class="footer">
+    <img src="{{LOGO}}" alt="Fundação FAEPEN">
+  </footer>
+</main>
+</body>
+</html>

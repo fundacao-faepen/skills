@@ -1,184 +1,93 @@
 ---
 name: vaga-instagram
-description: Use this skill when the user wants to divulgar uma vaga de estágio da Fundação FAEPEN no Instagram — "post de vaga", "story de vaga", "arte da vaga", "divulgar vaga", "vaga-instagram <texto da vaga>". Input is the raw vacancy text (e-mail/WhatsApp); output is the final story and feed art plus caption. Do not use for other companies' branding or for non-vacancy Instagram content.
+description: Cria e adapta artes de vagas de estágio da Fundação FAEPEN para Feed e Stories no Instagram. Use para montar o modelo HTML com retrato recortado e faixas diagonais e entregar os PNGs, HTMLs editáveis e a legenda.
 ---
 
-# Vaga Instagram (FAEPEN)
+# Vaga de estágio no Instagram — FAEPEN
 
-Generate the **final Instagram assets** for a Fundação FAEPEN internship vacancy:
-story art (1080×1920), feed art (1080×1350) and a ready-to-paste caption. The
-visual identity is a **fixed FAEPEN template** — never redesign it per vacancy.
+Use esta skill para transformar os dados de uma vaga, recebidos por e-mail, WhatsApp ou texto livre, em artes de Feed (1080 × 1350), Story (1080 × 1920) e legenda. O fluxo usa como base a [skill oficial da FAEPEN](https://github.com/fundacao-faepen/skills/blob/main/.agents/skills/vaga-instagram/SKILL.md), com um modelo HTML próprio para a composição com retrato.
 
-The input is the vacancy text as it arrived (e-mail, WhatsApp, free text). The
-concedente (host company) appears **by name only** — never fetch or embed a
-third-party logo.
+## Formatos fixos do Instagram
 
-## Fixed brand rules (never change)
+| Peça | Dimensões | Proporção | Classe do HTML |
+|---|---|---|---|
+| Feed | 1080 × 1350 px | 4:5 | `feed` |
+| Story | 1080 × 1920 px | 9:16 | `story` |
 
-- Templates in `assets/`: `story.html`, `feed.html` and — only for vacancies
-  spread over several units/locations — `units-story.html` / `units-feed.html`.
-  Fill the placeholders only; **do not** edit colors, fonts, layout or footer.
-- Logo: `assets/faepen-logo.png` (official). No other logo goes on the art.
-- Palette: green `#1f6933` / `#173525`, off-white `#f7fbf8`. Fonts: Montserrat +
-  Raleway (loaded from Google Fonts by the template).
-- **No CTA button and no "Programa de Estágio" chip** — both were removed on
-  purpose. The footer is `faepen.org.br/vagas` + `@faepenmt`, and the empty band
-  above it in the story is where the **link sticker** goes at publish time. Do
-  not reintroduce either; do not print the vacancy URL on the art.
-- Header order (all pieces): título → função → concedente (white bold) → cidade
-  with the pin icon. **Modalidade is not printed on the art** — it lives in the
-  caption.
+O fluxo padrão gera os dois PNGs e a legenda. As peças complementares usam as mesmas dimensões do formato correspondente. Exporte cada versão a partir do seu HTML, com a área reservada ao adesivo no Story. Estes são os formatos previstos pela skill.
 
-## Workflow
+## Regras da arte
 
-### 1. Extract fields from the raw text
+- Use [o modelo HTML](assets/vaga.html). A composição reúne a coluna de informações à esquerda, o retrato à direita, as faixas diagonais com cantos arredondados, a grade discreta e o rodapé.
+- Preserve a ordem: título do estágio, função em destaque, concedente, cidade com ícone de localização, cursos, bolsa e benefícios, horário e, quando necessário, unidades.
+- Use [o logo oficial](assets/faepen-logo.png) em suas cores originais como único elemento do rodapé do Feed e do Story. Identifique o concedente pelo nome na coluna de informações.
+- Atribua uma paleta à vaga. Use os mesmos valores de cor no Feed, no Story e nas peças complementares da mesma vaga. Escolha outra paleta para diferenciar outra vaga.
+- Use uma pessoa adulta diferente em cada peça que tiver retrato, inclusive entre Feed e Story. O retrato deve ser um PNG transparente, separado e substituível no HTML como um elemento `img`.
+- Reserve espaço para o adesivo de link no Story. Deixe o endereço específico da vaga, as hashtags e a modalidade na legenda. O modelo mantém a área livre de botão de inscrição e do selo “Programa de Estágio”.
 
-Fill this table from the vacancy text. Normalize informal wording (e.g.
-"contabilidade" → "Ciências Contábeis", "VT" → "vale-transporte").
+## 1. Extraia os dados
 
-| Placeholder | Content | Limit |
-|---|---|---|
-| `{{TITULO}}` | `Vagas de Estágio Remunerado` when a bolsa value is published; `Vagas de Estágio` otherwise. Singular when there is one opening | **max 2 lines** |
-| `{{FUNCAO}}` | Role or area (e.g. `Auxiliar de Sala`, `Setor Financeiro`) | ≤ 22 chars |
-| `{{EMPRESA}}` | Concedente name (e.g. `Secretaria Municipal de Educação`) | ≤ 32 chars |
-| `{{CIDADE}}` | City only, no UF (e.g. `Sinop`) | ≤ 18 chars |
-| `{{CURSOS}}` | Accepted courses (e.g. `Administração ou Ciências Contábeis`) | ≤ 70 chars |
-| `{{BOLSA}}` | Value + benefits (e.g. `R$ 1.000,00 + vale-transporte`) | ≤ 70 chars |
-| `{{HORARIO}}` | Days + hours (e.g. `Seg. a sex. · 07h às 11h`) | ≤ 44 chars |
-| `{{NOTA}}` | Optional 2nd line under Horário. Only when there is a **second piece** (>3 units, e.g. `11 unidades — veja a lista no próximo story`). Otherwise delete the whole `<span class="nota">` inside the Horário item | ≤ 50 chars |
-| `{{UNIDADE_1..3}}` | Optional 4th card item **Unidades** (own icon + label, same tier as Cursos/Bolsa/Horário). Only for **2–3 units** with the same base schedule — one full unit name per line, no char limit per line since it doesn't need to fit one line. Delete the whole item `<div>` for 1 unit (already covered by `{{CIDADE}}`) or >3 units (use the second piece instead) | 2–3 lines |
-| link | Vacancy URL on faepen.org.br (caption + story sticker) | — |
+Use a [ficha de entrada e o guia de redação](references/dados-e-textos.md) para preencher os campos do HTML. Identifique função ou área, concedente, cidade e UF, cursos, bolsa, benefícios, dias e horários. Registre modalidade, quantidade e link quando informados.
 
-`{{TITULO}}` sizing: at 80px the story fits `Vagas de Estágio Remunerado` in two
-lines; a shorter title may go up to 104px. **Three lines is a defect** — drop the
-font-size until it fits in two.
+Quando o pedido informar uma área e o cargo estiver em aberto, use a área no destaque. Use o bloco Curso ou Cursos para as formações aceitas. Em adaptações, aplique os dados mais recentes e preserve os demais campos confirmados conforme a vaga indicada como base.
 
-### 2. Confirm what is missing — never invent
+## 2. Confirme os dados essenciais
 
-If any field is missing or ambiguous, ask via `AskUserQuestion` before
-generating. Also confirm when:
+Pergunte pelos dados essenciais que faltarem e pelos pontos ambíguos que afetem a divulgação. Se a bolsa não tiver valor informado, confirme se o concedente vai fornecer o valor ou se a publicação deve sair com uma descrição genérica aprovada pelo usuário. Confirme a associação de cada horário, curso e benefício à unidade correspondente. Use informações parciais sobre benefícios sem atribuir um tipo que o usuário não informou.
 
-- the bolsa value is absent (offer: ask concedente / publish "bolsa + benefícios
-  compatíveis" only with explicit user approval);
-- a field exceeds its limit — propose the abbreviation and get approval;
-- the vacancy covers **several units/locations** — see step 3b.
+Se o link da vaga ainda estiver pendente, use `[INSERIR LINK DA VAGA NA PUBLICAÇÃO]` na legenda.
 
-Do not ask about fields already clear in the text. Do not ask for the link: it is
-usually pasted at publish time; leave `[INSERIR LINK DA VAGA NA PUBLICAÇÃO]` in
-the caption unless the user provides it.
+## 3. Distribua cursos e locais
 
-### 3. Fill the templates
+- Para vários cursos, organize os nomes completos em linhas legíveis. Use “ou” quando a vaga indicar que as formações são alternativas. Se a lista não couber, direcione para a próxima peça e repita a lista completa na legenda.
+- Para uma unidade, use o campo de localização. Para duas ou três unidades com condições compartilhadas, use o bloco **Unidades** se os nomes couberem com boa leitura. Mostre os dados compartilhados uma vez.
+- Para várias cidades, mais de três unidades ou condições diferentes por local, use uma peça complementar sempre que necessário. Identifique a vaga e escreva cada unidade com cidade/UF, cursos, horário, bolsa ou benefícios que se apliquem a ela. Repita as associações na legenda.
+- Use o mesmo HTML e a mesma paleta na peça complementar. A classe `lista` amplia a coluna e oculta o retrato quando o espaço for necessário. Organize os complementos em sequência nos Stories e no carrossel do Feed.
 
-Work in the output folder `docs/vagas/<slug>/` (slug: lowercase, no accents,
-hyphens — e.g. `estagio-auxiliar-sala-sinop`), unless the user names another.
+## 4. Monte e renderize o HTML
 
-1. Copy `assets/story.html`, `assets/feed.html` and `assets/faepen-logo.png`
-   into the output folder (the HTML references the logo by relative name).
-2. Replace the `{{...}}` placeholders in the copies with the Edit tool (safer
-   than sed — values contain `R$`, `/`, `&`).
-
-### 3b. Vacancy with several units/locations
-
-Scale the treatment to the unit count — never cram a list into a single line
-or nest it inside another item:
-
-- **1 unit** — nothing extra; `{{CIDADE}}` already covers it.
-- **2–3 units with the same base schedule** — use the optional **Unidades**
-  item already in `story.html`/`feed.html` (own icon + `UNIDADES` label, same
-  tier as Cursos/Bolsa/Horário — see the placeholder table above). Fill
-  `{{UNIDADE_1}}`/`{{UNIDADE_2}}`(/`{{UNIDADE_3}}`) with the full unit names,
-  one per line, and delete the `.nota` lines you don't use. If a unit's hours
-  differ from the majority, put the diverging hours inline in that unit's
-  line (e.g. `E.M. Costa e Silva — 07h às 13h`) instead of just the name.
-- **More than ~3 units** — a list that size doesn't fit the main card even as
-  its own item. Add a second piece instead:
-
-1. Copy `assets/units-story.html` → `story2.html` and `assets/units-feed.html`
-   → `feed2.html`.
-2. `{{TITULO_LISTA}}` = `Unidades e Horários`; `{{SUBTITULO}}` = the shared part
-   (e.g. `Segunda a sexta-feira`); `{{CONTEXTO}}` (story only) = função · cidade,
-   so whoever lands straight on this piece knows which vacancy it is.
-3. Repeat the `.unit` row per unit — name on the left, hours on the right. Units
-   that differ from the majority (a second shift, another day range) carry the
-   full text in their own row; do not footnote them.
-4. In `story.html`, keep `{{HORARIO}}` as the majority schedule and use
-   `{{NOTA}}` (inside the Horário item) to point to the next story. In
-   `feed.html`, `{{HORARIO}}` ends with `(ver unidades)`. Do **not** also fill
-   the Unidades item in this case — the second piece replaces it.
-5. Publishing: **2 stories in sequence** + **2-slide carousel** in the feed.
-
-Above ~11 rows the card overflows: shrink `.nome`/`.hora` or split into two
-pieces — never let rows fall off the canvas.
-
-### 4. Render
+1. Trabalhe em `docs/vagas/<slug>/` — use um nome em minúsculas, sem acentos e com hífens — ou na pasta que o usuário indicar. Copie `assets/vaga.html` para `feed.html` e `story.html` e selecione as classes `feed` e `story`.
+2. Preencha os campos com texto escapado para HTML. Use `<br>` para as quebras intencionais e remova o bloco opcional se estiver vazio.
+3. Prepare cada retrato em PNG, preferencialmente em uma tela 4:5 com a pessoa na faixa direita e o restante transparente. Verifique o enquadramento no Feed e no Story. Coloque as imagens na pasta dos HTMLs e use caminhos relativos.
+4. Use as variáveis CSS para editar a paleta e os elementos SVG para editar as formas. Os textos, o retrato e o logo devem permanecer acessíveis no HTML.
 
 ```bash
-scripts/html_to_png.sh <dir>/story.html <dir>/story.png 1080 1920
-scripts/html_to_png.sh <dir>/feed.html  <dir>/feed.png  1080 1350
+scripts/html_to_png.sh <pasta>/feed.html <pasta>/feed.png 1080 1350
+scripts/html_to_png.sh <pasta>/story.html <pasta>/story.png 1080 1920
 ```
 
-The script finds Chrome on Linux/macOS **and** on Windows (`chrome.exe` is not on
-PATH there; it also converts MSYS paths with `cygpath`, or Chrome writes a file
-with a literal `/c/...` name). With python3 + Pillow it renders taller and crops;
-without them it renders at the exact `--window-size`, which is fine on Chrome
-120+ with `--headless=new` — the visual check below is the safety net.
+O script usa Chrome ou Chromium. No Windows, use um shell compatível com Bash ou renderize com o navegador em modo sem interface, nas mesmas dimensões.
 
-### 5. Verify visually — mandatory
+## 5. Confira cada peça
 
-Read **every** PNG and check: (a) footer intact — `@faepenmt` visible on the
-stories, the `faepen.org.br/vagas · @faepenmt` line on the feed; (b) the title in
-**at most 2 lines**; (c) no card field wrapping past 2 lines, and no orphan word
-alone on a line; (d) values match the confirmed fields. If anything is off, fix
-the field text (abbreviate) or the font-size and re-render. Never deliver
-unchecked images.
+Abra os PNGs e confira dimensões, valores, horários, grafia, contraste e logo. Verifique se título, cursos e demais dados cabem sem cortes e se o Story tem espaço para o adesivo. Confirme que as peças da vaga compartilham a paleta, que os personagens são diferentes e que os PNGs de retrato têm transparência real. Abra os HTMLs de entrega para validar que as imagens carregam separadamente.
 
-### 6. Caption (`legenda.txt`)
+## 6. Escreva a legenda
 
-Write in the same folder, following this shape:
+```text
+📢 {TITULO} | {FUNCAO}
 
-```
-📢 {TITULO} | {FUNCAO} 💼
+A Fundação FAEPEN divulga {vaga/vagas} de estágio em {CONCEDENTE}, em {LOCAL}.
 
-A Fundação FAEPEN está com vagas de estágio remunerado abertas na {EMPRESA}, em {Cidade}.
-
-🎓 Cursos: {CURSOS}
-💰 Bolsa: {BOLSA}
+🎓 {Curso ou Cursos}: {CURSOS}
+💰 {Bolsa e benefícios}: {BOLSA}
 🕐 Horário: {HORARIO}
-📍 {Cidade}
-
-🏫 Unidades:                    ← sempre que houver 2+ unidades, com ou sem 2ª peça
-• {Unidade} — {horário}
-...
+📍 {LOCAL}
 
 👉 Inscreva-se: {LINK ou [INSERIR LINK DA VAGA NA PUBLICAÇÃO]}
-O link também está no sticker do story.
-A lista completa das unidades está no 2º story e no 2º slide do post.   ← só quando houver 2ª peça (>3 unidades)
 
-Compartilhe com quem está procurando estágio!
-
-#estagio #vagadeestagio #estagiario #faepen #{cidade} #estagio{cidade} + 2-4 hashtags do curso/área
+#estagio #vagadeestagio #estagiario #faepen #{cidade} #estagio{cidade}
 ```
 
-Hashtags: lowercase and **without accents** (better reach on Instagram search).
-Modalidade (Presencial/Híbrido) goes here, never on the art — and only when the
-text states it.
+Inclua as unidades e suas condições quando houver mais de uma. Indique a peça complementar quando ela existir. Inclua modalidade somente quando fornecida. Use hashtags em minúsculas e sem acentos e acrescente de duas a quatro relacionadas à área. Mencione o adesivo do Story como disponível só depois de confirmar que foi aplicado.
 
-### 7. Deliver
+## 7. Entregue os arquivos
 
-Send every PNG plus `legenda.txt`, and remind the user: ao publicar o story,
-adicionar o **sticker de link** no espaço livre acima do rodapé.
+Entregue `feed.png`, `story.png` e `legenda.txt`, junto com os HTMLs editáveis e seus retratos em PNG separado. Inclua os complementos quando houver e o logo se for usado por caminho relativo. Quando o usuário pedir apenas Feed ou Story, entregue apenas o formato solicitado. Mantenha juntos os HTMLs e os arquivos que eles referenciam. No Story, indique onde inserir o adesivo de link na publicação.
 
-## Common mistakes
+## Casos para validar
 
-| Mistake | Consequence |
-|---|---|
-| Redesigning the layout "to fit better" | Breaks brand consistency — abbreviate the field or drop the font-size instead |
-| Rebuilding the art from scratch instead of the templates | Different visual every week; wasted tokens |
-| Reintroducing the CTA button or the "Programa de Estágio" chip | Both were removed on purpose; the button covers the sticker area |
-| Cramming a list of >3 units into the card | The list becomes the smallest text on the piece — use `units-*.html` instead |
-| Nesting 2–3 units as a note under Horário (`{{NOTA}}` or extra `.nota` lines) instead of their own Unidades item | Reads as a subordinate afterthought, not real card content — same visual tier as Cursos/Bolsa/Horário is the point |
-| Inventing bolsa/horário/modalidade not present in the text | Wrong public information under FAEPEN's name |
-| Printing modalidade or the vacancy URL on the art | Modalidade lives in the caption; the link lives in the sticker |
-| Letting the title wrap to 3 lines | Squeezes the card and the footer |
-| Skipping the visual check of any PNG | Clipped or overflowing text reaches Instagram |
-| Embedding the concedente's logo | Third-party brand misuse; only the name appears |
+- Vaga com um curso: o rótulo fica no singular e todos os dados cabem no modelo.
+- Vaga com vários cursos e locais: os nomes aparecem completos, e cada unidade mantém seus próprios horários e benefícios.
+- Feed e Story da mesma vaga: mesma paleta e personagens diferentes, com arquivos transparentes e substituíveis.
+- Vagas diferentes: cada conjunto pode ter uma paleta própria, preservando a composição e o logo oficial.
