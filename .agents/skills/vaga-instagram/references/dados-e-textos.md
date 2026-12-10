@@ -13,15 +13,12 @@ Preencha esta ficha a partir da mensagem do usuário ou de uma vaga anterior que
 | Bolsa | Valor confirmado ou indicação de que o valor não será divulgado. |
 | Benefício(s) | Nome e valor de cada benefício quando fornecidos. Se vier apenas o valor, registre-o como benefício sem atribuir um tipo. |
 | Dias e horário | Dias da semana e horário de início e término. Associe os horários às respectivas unidades quando forem diferentes. |
-| Quantidade de vagas | Use singular ou plural conforme a quantidade informada. Evite atribuir uma quantidade que a fonte não declara. |
-| Modalidade | Registre presencial, híbrido ou remoto conforme informado. Use na legenda. |
-| Link de inscrição | Use o endereço específico da vaga na legenda e no adesivo de Story. Se estiver pendente, use o marcador na legenda. |
 
 ### Campos do HTML
 
 | Campo | Preenchimento |
 |---|---|
-| `{{TITULO}}` | “Vaga de Estágio Remunerado” quando houver bolsa confirmada e divulgável, ou “Vaga de Estágio” quando o valor não for divulgado. Use “Vagas” quando houver mais de uma abertura confirmada. Em adaptações, preserve o título solicitado. Use até duas linhas. |
+| `{{TITULO}}` | “Vaga de Estágio Remunerado” quando houver bolsa confirmada e divulgável, ou “Vaga de Estágio” quando o valor não for divulgado. Em adaptações, preserve o título solicitado. Use até duas linhas. |
 | `{{FUNCAO}}` | Nome da função ou da área. Quando o pedido nomear uma área e não informar um cargo específico, use a área no destaque. |
 | `{{CONCEDENTE}}` | Nome oficial do concedente. |
 | `{{LOCAL}}` | Cidade e UF, quando fornecidas. Para vários locais, consulte a seção de cursos e locais do SKILL.md. |
@@ -52,8 +49,8 @@ Os exemplos demonstram o preenchimento. Use as formações confirmadas para cada
 ### Regra geral para todo o texto
 
 1. **Parta dos dados da vaga.** Em cada campo, use primeiro a informação mais recente e explícita. Se o usuário apontar uma vaga anterior como base, reaproveite os campos que ele autorizou e aplique as mudanças pedidas. A imagem de referência orienta o layout. Os textos de exemplo da skill servem para demonstrar o preenchimento.
-2. **Mantenha cada dado no campo certo.** Separe cargo ou área de formação, concedente de unidade, bolsa de benefício, dias de faixa horária e link do endereço institucional. Só mostre uma condição como compartilhada quando ela valer para todos os locais listados.
-3. **Padronize a escrita em português do Brasil.** Corrija grafia, acentos e espaços sem mudar o sentido. Use singular ou plural conforme a quantidade informada, nomes oficiais de cursos e organizações, cidade/UF quando fornecida, valores como `R$ 1.250,00` e horários como `das 12h às 18h`. Para dias, cursos, locais, condições e valores, preserve a relação indicada na fonte. Use abreviaturas que tenham significado claro ou que o usuário tenha aprovado.
-4. **Trate campos ausentes conforme a finalidade.** Confirme o que for essencial para publicar. Oculte os blocos opcionais que não se apliquem. Em rascunhos, identifique explicitamente os campos pendentes. Na legenda, use o marcador previsto enquanto faltar o link.
+2. **Mantenha cada dado no campo certo.** Separe cargo ou área de formação, concedente de unidade, bolsa de benefício, dias de faixa horária. Só mostre uma condição como compartilhada quando ela valer para todos os locais listados.
+3. **Padronize a escrita em português do Brasil.** Corrija grafia, acentos e espaços sem mudar o sentido. Use nomes oficiais de cursos e organizações, cidade/UF quando fornecida, valores como `R$ 1.250,00` e horários como `das 12h às 18h`. Para dias, cursos, locais, condições e valores, preserve a relação indicada na fonte. Use abreviaturas que tenham significado claro ou que o usuário tenha aprovado.
+4. **Trate campos ausentes conforme a finalidade.** Confirme o que for essencial para publicar. Oculte os blocos opcionais que não se apliquem. Em rascunhos, identifique explicitamente os campos pendentes.
 5. **Ajuste ao espaço preservando o conteúdo.** Use os comprimentos da skill original como referência inicial de revisão: cerca de 22 caracteres para função, 32 para concedente, 18 para localização, 70 para cursos, 70 para bolsa e benefícios e 44 para horário. O encaixe real no HTML é o critério final. Ajuste primeiro as quebras e preserve juntos nomes de cursos e unidades, valores com moeda e intervalos de horário. Mantenha o título em até duas linhas. Se o texto ainda ficar ilegível, encaminhe o detalhamento para uma peça complementar ou proponha uma abreviação para aprovação.
 6. **Mantenha coerência entre as peças.** Use os mesmos dados confirmados no Feed, no Story e na legenda. Adapte as quebras ao formato e mantenha o detalhamento na legenda ou no complemento quando precisar de mais espaço. Deixe apenas o logo oficial no rodapé das duas artes.
