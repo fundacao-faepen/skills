@@ -10,7 +10,7 @@ Crie cada vaga a partir dos dados recebidos e da estrutura abaixo. Parta sempre 
 ## 1. Reúna os dados e as cores
 
 - Use a [ficha de entrada e o guia de texto](references/dados-e-textos.md). Para uma vaga real, confirme os dados essenciais ausentes ou ambíguos. Se o valor da bolsa estiver pendente, confirme o valor ou a redação aprovada para divulgação. Registre condições por unidade quando houver diferenças.
-- Para um exemplo genérico, preencha a arte e a legenda com dados fictícios, realistas e coerentes. Identifique ambas como exemplo. Preencha função ou área, concedente fictício, cidade e UF, formações, valor da bolsa, dias e horário.
+- Use somente os campos previstos pelo modelo e informações documentadas na fonte da vaga ou autorizadas pelo solicitante. Se faltar um dado obrigatório, confirme-o antes de exportar. Omitir campos opcionais sem dados é suficiente. Gere dados fictícios somente quando o solicitante pedir um exemplo genérico ou autorizar esses dados.
 - Use as cores solicitadas para a vaga. Se ainda não tiverem sido informadas, pergunte antes de definir a paleta. Desenvolva tons coerentes para o fundo claro, as faixas diagonais, o rodapé e os textos. Garanta contraste e use a mesma paleta em todas as peças da vaga.
 
 ## 2. Monte a composição
@@ -20,7 +20,7 @@ Crie cada vaga a partir dos dados recebidos e da estrutura abaixo. Parta sempre 
 | Feed | 1080 × 1350 px | 4:5 |
 | Story | 1080 × 1920 px | 9:16 |
 
-- Abra o modelo HTML e use sua estrutura e suas formas como base obrigatória. Salve duas cópias com `{{FORMATO}}` preenchido como `feed` e `story`. Preencha todos os campos. Para um exemplo, substitua `{{IDENTIFICACAO_EXEMPLO}}` por `<p class="example">Exemplo fictício</p>`. Para vagas reais, remova esse marcador.
+- Abra o modelo HTML e use sua estrutura e suas formas como base obrigatória. Salve duas cópias com `{{FORMATO}}` preenchido como `feed` e `story`. Preencha os campos com os dados documentados ou autorizados. Acrescente selos, avisos, frases extras ou chamadas, inclusive “Exemplo fictício” acima do título, somente quando o solicitante autorizar explicitamente o texto e sua inclusão.
 - Preserve o fundo claro contínuo no lado esquerdo. Concentre as diagonais na direita e reserve a grade discreta ao painel escuro do canto superior direito. Mantenha o título e as informações sobre a área clara.
 - Alinhe à esquerda o título em negrito, o traço horizontal curto e a função em negrito. Depois, coloque o concedente em negrito, a cidade/UF com o ícone de localização vazado e outro traço curto. Abaixo, disponha curso, bolsa e horário em três linhas com ícones grandes de contorno solto à esquerda, rótulo em peso regular e valor em negrito. Preserve o desenho dos ícones do modelo.
 - Use um retrato adulto original em PNG transparente, grande no lado direito, com o rosto inteiro visível e sem cobrir o texto. Posicione o retrato à frente das formas superiores e atrás da diagonal inferior. Preserve o retrato nas revisões da mesma vaga, salvo pedido de troca.
@@ -40,5 +40,5 @@ Crie cada vaga a partir dos dados recebidos e da estrutura abaixo. Parta sempre 
 2. Crie o HTML editável com texto real, estilos que permitam trocar a paleta e imagens por caminhos relativos. Mantenha o logo e o retrato na pasta de entrega. Use `feed.html` e `story.html` para os respectivos formatos.
 3. Escreva a legenda a partir dos mesmos dados confirmados. Use a redação da [ficha de texto](references/dados-e-textos.md).
 4. Exporte cada HTML para PNG nas dimensões do formato. Use `scripts/html_to_png.sh <html> <png> <largura> <altura>` com Chrome ou Chromium. No Windows, use um shell compatível com Bash ou o navegador em modo sem interface.
-5. Abra as peças exportadas. Confira dimensões, contraste, grafia, campos e alinhamento. Verifique a hierarquia entre título e função, a linha divisória, o espaço para o retrato, o encaixe dos horários e o logo inteiro dentro da faixa. Abra os HTMLs para confirmar que carregam o retrato e o logo. Em exemplos, confira a identificação e o preenchimento completo dos campos.
+5. Abra as peças exportadas. Confira dimensões, contraste, grafia, campos e alinhamento. Verifique a hierarquia entre título e função, a linha divisória, o espaço para o retrato, o encaixe dos horários e o logo inteiro dentro da faixa. Abra os HTMLs para confirmar que carregam o retrato e o logo. Confira cada texto da arte e da legenda com o modelo e a fonte da vaga ou a autorização do solicitante.
 6. Entregue os PNGs, os HTMLs editáveis, o retrato, o logo e `legenda.txt`. Quando o usuário pedir somente um formato, exporte apenas esse formato. Inclua os complementos quando houver.

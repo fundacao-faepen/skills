@@ -19,6 +19,6 @@
 ## Legenda
 
 1. Abra com o título e a função ou área.
-2. Apresente a oportunidade e informe concedente e localidade. Identifique a peça como exemplo quando os dados forem fictícios.
+2. Informe concedente e localidade usando os dados documentados ou autorizados. Inclua avisos e identificações adicionais somente quando o solicitante autorizar explicitamente o texto e sua inclusão.
 3. Inclua curso ou cursos, valor da bolsa e horário, com os mesmos rótulos e dados da arte. Quando houver várias unidades, informe as condições de cada uma e indique o complemento se existir.
-4. Encerre com hashtags em minúsculas e sem acentos, relacionadas a estágio, à FAEPEN, à cidade e à área da vaga.
+4. Inclua hashtags somente quando estiverem documentadas na fonte da vaga ou autorizadas pelo solicitante.
