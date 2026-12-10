@@ -10,7 +10,7 @@ Crie cada vaga a partir dos dados recebidos e da estrutura abaixo. Parta sempre 
 ## 1. Reúna os dados e as cores
 
 - Use a [ficha de entrada e o guia de texto](references/dados-e-textos.md). Para uma vaga real, confirme os dados essenciais ausentes ou ambíguos. Se o valor da bolsa estiver pendente, confirme o valor ou a redação aprovada para divulgação. Registre condições por unidade quando houver diferenças.
-- Para um exemplo genérico, preencha a arte e a legenda com dados fictícios, realistas e coerentes. Identifique ambas como exemplo. Preencha função ou área, concedente fictício, cidade e UF, formações, bolsa e benefícios, dias e horário.
+- Para um exemplo genérico, preencha a arte e a legenda com dados fictícios, realistas e coerentes. Identifique ambas como exemplo. Preencha função ou área, concedente fictício, cidade e UF, formações, valor da bolsa, dias e horário.
 - Use as cores solicitadas para a vaga. Se ainda não tiverem sido informadas, pergunte antes de definir a paleta. Desenvolva tons coerentes para o fundo claro, as faixas diagonais, o rodapé e os textos. Garanta contraste e use a mesma paleta em todas as peças da vaga.
 
 ## 2. Monte a composição
@@ -29,8 +29,8 @@ Crie cada vaga a partir dos dados recebidos e da estrutura abaixo. Parta sempre 
 
 ## 3. Distribua cursos, horários e unidades
 
-- Use **Curso** para uma formação e **Cursos** para mais de uma. Escreva os nomes completos e use “ou” quando as formações forem alternativas. Se a lista exceder o espaço, use uma peça complementar e inclua a lista completa na legenda.
-- Use **Bolsa** quando houver apenas bolsa. Use **Bolsa + benefício** quando a fonte informar um único valor combinado e apresente apenas o valor monetário. Use **Bolsa e benefícios** quando houver condições discriminadas e preserve a relação entre cada valor e benefício.
+- Use **Curso** para uma formação e **Cursos** para mais de uma. Escreva os nomes completos e separe dois ou mais cursos por vírgula e espaço, inclusive antes do último. Se a lista exceder o espaço, use uma peça complementar e inclua a lista completa na legenda.
+- Use sempre o rótulo **Bolsa**. Exiba apenas o valor total confirmado da bolsa, sem espaço após R$, sem separador de milhar e sem centavos quando forem zero. Exemplos: `R$1000` e `R$1000,50`. Exclua benefícios discriminados desse valor. Se a fonte informar apenas um valor combinado, confirme o valor da bolsa antes de preencher o campo.
 - Abrevie os dias da semana com ponto e coloque a faixa de horário na sequência, na mesma linha quando couber. Preserve todos os dias e intervalos confirmados.
 - Para uma unidade, use o campo de localização. Quando várias unidades compartilharem as condições, mostre os dados comuns uma vez e use um bloco **Unidades** se houver espaço. Quando as condições variarem ou faltar espaço, use peça complementar no mesmo formato e com a mesma paleta. Associe a cada unidade a cidade e UF e as condições correspondentes. Repita essas associações na legenda.
 
