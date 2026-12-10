@@ -5,7 +5,7 @@ description: Monta artes originais de vagas de estágio da Fundação FAEPEN par
 
 # Vaga de estágio no Instagram — FAEPEN
 
-Crie cada vaga a partir dos dados recebidos e da estrutura abaixo. Monte o HTML e a composição do zero para cada vaga distinta. Em uma revisão da mesma vaga, edite os arquivos da própria vaga e preserve os dados e as escolhas já confirmados.
+Crie cada vaga a partir dos dados recebidos e da estrutura abaixo. Parta sempre do [modelo HTML oficial](references/modelo-arte.html), que fixa a estrutura visual do Feed e do Story. Use essa mesma estrutura em todas as vagas, reais ou fictícias, independentemente de área, concedente, localidade ou paleta. O conteúdo, a paleta e o retrato variam por vaga. Gere os arquivos preenchendo o modelo. Em uma revisão da mesma vaga, edite os arquivos da própria vaga e preserve os dados e as escolhas já confirmados.
 
 ## 1. Reúna os dados e as cores
 
@@ -20,12 +20,12 @@ Crie cada vaga a partir dos dados recebidos e da estrutura abaixo. Monte o HTML 
 | Feed | 1080 × 1350 px | 4:5 |
 | Story | 1080 × 1920 px | 9:16 |
 
-- Organize a arte com a coluna de texto à esquerda, o retrato à direita, as faixas diagonais com cantos arredondados, uma grade discreta e a faixa inferior. Ajuste a faixa superior para deixar espaço livre ao redor do título.
-- Use **Vaga de Estágio** como título padrão, maior e em negrito. Abaixo dele, coloque uma linha divisória e a função ou área em negrito e em tamanho menor. Preencha a segunda linha com o nome da função ou área. Use outro título quando solicitado explicitamente.
-- Mostre, nesta ordem, o nome do concedente, cidade e UF com ícone de localização, uma divisória e os blocos de curso, bolsa e horário. Use ícones para identificar os blocos. Distribua o conteúdo pelo espaço útil e ajuste os tamanhos e os espaçamentos para que as informações permaneçam legíveis e afastadas do retrato.
-- Use o [logo oficial da FAEPEN](assets/faepen-logo.png) como único elemento do rodapé. Preserve as cores, as proporções e o branco interno do arquivo original. Centralize-o horizontalmente na arte e verticalmente na faixa inferior.
-- Crie um personagem adulto original para cada vaga distinta, inclusive entre vagas da mesma categoria. Prepare o retrato em PNG com fundo transparente, como arquivo separado e substituível. Ajuste a escala e a posição ao espaço da direita, mantenha o rosto inteiro visível e preserve distância da coluna de texto.
-- Use a mesma composição geral, paleta, informações e retrato no Feed e no Story. Adapte dimensões, enquadramento e espaçamento a cada formato. Em revisões da mesma vaga, preserve o personagem, salvo pedido de troca.
+- Abra o modelo HTML e use sua estrutura e suas formas como base obrigatória. Salve duas cópias com `{{FORMATO}}` preenchido como `feed` e `story`. Preencha todos os campos. Para um exemplo, substitua `{{IDENTIFICACAO_EXEMPLO}}` por `<p class="example">Exemplo fictício</p>`. Para vagas reais, remova esse marcador.
+- Preserve o fundo claro contínuo no lado esquerdo. Concentre as diagonais na direita e reserve a grade discreta ao painel escuro do canto superior direito. Mantenha o título e as informações sobre a área clara.
+- Alinhe à esquerda o título em negrito, o traço horizontal curto e a função em negrito. Depois, coloque o concedente em negrito, a cidade/UF com o ícone de localização vazado e outro traço curto. Abaixo, disponha curso, bolsa e horário em três linhas com ícones grandes de contorno solto à esquerda, rótulo em peso regular e valor em negrito. Preserve o desenho dos ícones do modelo.
+- Use um retrato adulto original em PNG transparente, grande no lado direito, com o rosto inteiro visível e sem cobrir o texto. Posicione o retrato à frente das formas superiores e atrás da diagonal inferior. Preserve o retrato nas revisões da mesma vaga, salvo pedido de troca.
+- Preserve a faixa diagonal inferior e o rodapé escuro recortado, com topo horizontal no centro e rampas diagonais nas laterais conforme o modelo. Centralize o [logo oficial da FAEPEN](assets/faepen-logo.png) na faixa, preservando cores, proporções e o branco interno.
+- Adapte a paleta pelas variáveis CSS e ajuste a posição do retrato, as quebras e os espaçamentos conforme o conteúdo. Preserve a hierarquia, os contornos e a ordem das camadas nos dois formatos. Confira o PNG lado a lado com o modelo antes de entregar.
 
 ## 3. Distribua cursos, horários e unidades
 
