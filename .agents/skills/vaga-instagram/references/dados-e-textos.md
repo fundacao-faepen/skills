@@ -6,7 +6,7 @@
 | Concedente | Use o nome oficial da organização que oferece a vaga. |
 | Localização | Registre cidade e UF. Para várias unidades, associe cada condição à unidade correspondente. |
 | Formações aceitas | Use os nomes confirmados. Apresente uma formação sob “Curso” e duas ou mais sob “Cursos”. Separe dois ou mais cursos por vírgula e espaço, inclusive antes do último. |
-| Bolsa | Mostre somente o valor total confirmado da bolsa sob o rótulo “Bolsa”. Use `R$1000` para valores inteiros e `R$1000,50` para valores com centavos. Exclua benefícios discriminados. Se a fonte trouxer só um total combinado, confirme o valor da bolsa. |
+| Bolsa + vale-transporte | Mostre somente o valor total confirmado da bolsa sob o rótulo “Bolsa + vale-transporte”. Use `R$1000` para valores inteiros e `R$1000,50` para valores com centavos. Exclua benefícios discriminados. Se a fonte trouxer só um total combinado, confirme o valor da bolsa. |
 | Dias e horário | Registre todos os dias e horários confirmados. Abrevie os dias com ponto e coloque os horários na sequência. Exemplo de sintaxe: “Seg. a sex. · 12h às 16h”. Adapte os dias e os horários a cada vaga. |
 
 ## Redação e revisão
