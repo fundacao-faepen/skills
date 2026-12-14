@@ -36,7 +36,7 @@ Crie cada vaga a partir dos dados recebidos e da estrutura abaixo. Parta sempre 
 ## 3. Distribua cursos, horários e unidades
 
 - Use **Curso** para uma formação e **Cursos** para mais de uma. Escreva os nomes completos e separe dois ou mais cursos por vírgula e espaço, inclusive antes do último. Se a lista exceder o espaço, use uma peça complementar e inclua a lista completa na legenda.
-- Use sempre o rótulo **Bolsa + vale-transporte** na arte e na legenda. Exiba apenas o valor total confirmado da bolsa, sem espaço após R$, sem separador de milhar e sem centavos quando forem zero. Exemplos: `R$1000` e `R$1000,50`. Exclua benefícios discriminados desse valor. Se a fonte informar apenas um valor combinado, confirme o valor da bolsa antes de preencher o campo.
+- Use sempre o rótulo **Bolsa + vale-transporte** na arte e na legenda. Exiba apenas o valor total confirmado da bolsa, no padrão `R$-----,--`, sem espaço após R$, sem separador de milhar e com vírgula seguida de dois dígitos de centavos, inclusive quando forem zero. Exemplos: `R$1000,00` e `R$1000,50`. Exclua benefícios discriminados desse valor. Se a fonte informar apenas um valor combinado, confirme o valor da bolsa antes de preencher o campo.
 - Abrevie os dias da semana com ponto e coloque a faixa de horário na sequência, na mesma linha quando couber. Preserve todos os dias e intervalos confirmados.
 - Para uma unidade, use o campo de localização. Quando várias unidades compartilharem as condições, mostre os dados comuns uma vez e use um bloco **Unidades** se houver espaço. Quando as condições variarem ou faltar espaço, use peça complementar no mesmo formato e com a mesma paleta. Associe a cada unidade a cidade e UF e as condições correspondentes. Repita essas associações na legenda.
 
