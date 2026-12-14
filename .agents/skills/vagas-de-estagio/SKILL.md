@@ -1,9 +1,9 @@
 ---
-name: vaga-instagram
+name: vagas-de-estagio
 description: Monta artes originais de vagas de estágio da Fundação FAEPEN para o Feed do Instagram. Entrega PNG, HTML editável, retrato separado e legenda.
 ---
 
-# Vaga de estágio no Instagram — FAEPEN
+# Vagas de estágio — FAEPEN
 
 Crie cada vaga a partir dos dados recebidos e da estrutura abaixo. Parta sempre do [modelo HTML oficial](references/modelo-arte.html), que fixa a estrutura visual do Feed. Use essa mesma estrutura em todas as vagas, reais ou fictícias, independentemente de área, concedente, localidade ou paleta. O conteúdo, a paleta e o retrato variam por vaga. Gere os arquivos preenchendo o modelo. Em uma revisão da mesma vaga, edite os arquivos da própria vaga e preserve os dados e as escolhas já confirmados.
 

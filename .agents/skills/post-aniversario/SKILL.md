@@ -1,6 +1,6 @@
 ---
 name: post-aniversario
-description: Use this skill when the user wants a Fundação FAEPEN employee birthday post for Instagram — "post de aniversário", "arte de aniversariante", "aniversário do colaborador", "post-aniversario <nome>". Input is the person's name, setor and date plus a photo file on disk; output is a single 1080x1080 feed art. Do not use for other companies' branding, for vacancy posts (use vaga-instagram) or for stories.
+description: Use this skill when the user wants a Fundação FAEPEN employee birthday post for Instagram — "post de aniversário", "arte de aniversariante", "aniversário do colaborador", "post-aniversario <nome>". Input is the person's name, setor and date plus a photo file on disk; output is a single 1080x1080 feed art. Do not use for other companies' branding, for vacancy posts (use vagas-de-estagio) or for stories.
 ---
 
 # Post de Aniversário (FAEPEN)
@@ -10,7 +10,7 @@ FAEPEN employee's birthday. The visual identity is a **fixed FAEPEN template** �
 never redesign it per person.
 
 Output is **one PNG only**. No story, no caption — those are out of scope by
-decision. If the user wants a vacancy post instead, use `vaga-instagram`.
+decision. If the user wants a vacancy post instead, use `vagas-de-estagio`.
 
 ## Fixed brand rules (never change)
 
@@ -26,7 +26,7 @@ decision. If the user wants a vacancy post instead, use `vaga-instagram`.
   sampled from the reference art; do not swap for the FAEPEN greens. Fonts
   loaded from Google Fonts by the template: Montserrat 900 (título + data),
   Great Vibes (nome), Playfair Display italic (setor) — same CDN convention as
-  `vaga-instagram`.
+  `vagas-de-estagio`.
 - One art **per person**. Several birthdays on the same day = several arts,
   published as a carousel. Never combine two people in one piece.
 
