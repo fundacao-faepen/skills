@@ -12,7 +12,7 @@
 ## Redação e revisão
 
 - Use a informação mais recente e explícita do solicitante. Em adaptações, preserve os dados confirmados da vaga indicada como base e aplique as mudanças pedidas.
-- Apresente a função ou área na linha abaixo da divisória, com o nome diretamente na linha. Use os dados da vaga para preencher cada bloco. Preserve a mesma redação factual no Feed, no Story e na legenda.
+- Apresente a função ou área na linha abaixo da divisória, com o nome diretamente na linha. Use os dados da vaga para preencher cada bloco. Preserve a mesma redação factual no Feed e na legenda.
 - Padronize a grafia em português do Brasil. Use cidade/UF, valor da bolsa no formato definido na ficha e horas como “12h” ou “12h30”. Preserve os nomes oficiais, a relação entre formações e localidades e o significado de todos os valores.
 - Quando faltar espaço, redistribua os blocos e ajuste as quebras. Prefira manter juntos os valores com suas moedas e os intervalos de horário. Leve detalhes para o complemento quando necessário e preserve o conteúdo completo na legenda.
 

@@ -19,15 +19,10 @@
   body { margin: 0; font-family: Arial, sans-serif; color: var(--ink); }
   main { width: 1080px; height: 1350px; position: relative; overflow: hidden; isolation: isolate;
     background: radial-gradient(ellipse at 18% 30%, var(--paper), var(--light)); }
-  .story main { height: 1920px; }
-  .background, .foreground { position: absolute; inset: 0; width: 1080px; height: 1920px; }
-  .story-shape, .story .feed-shape { display: none; }
-  .story .story-shape { display: inline; }
+  .background, .foreground { position: absolute; inset: 0; width: 1080px; height: 1350px; }
   .portrait { position: absolute; top: 182px; left: 542px; width: 642px; height: 963px;
     mask-image: linear-gradient(black 88%, transparent); }
-  .story .portrait { top: 348px; }
   .info { position: absolute; top: 152px; left: 82px; width: 558px; }
-  .story .info { top: 267px; }
   h1, h2, p, dl, dd { margin: 0; }
   h1 { font-size: 72px; line-height: 1.05; letter-spacing: -.025em; white-space: nowrap; }
   h2 { font-size: 46px; line-height: 1.08; letter-spacing: -.025em; text-wrap: balance; overflow-wrap: anywhere; }
@@ -37,20 +32,18 @@
   .icon { display: block; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
   .location .icon { width: 35px; height: 42px; flex: none; }
   .details { display: grid; width: 458px; gap: 41px; padding-top: 17px; }
-  .story .details { gap: 54px; }
   .detail { display: grid; grid-template-columns: 86px 1fr; column-gap: 32px; align-content: center; }
   .detail .icon { width: 80px; height: 72px; grid-row: span 2; align-self: center; }
   dt { font-size: 32px; align-self: end; }
   dd { font-size: 35px; font-weight: 700; line-height: 1.15; margin-top: 6px; }
   .schedule dd { font-size: 30px; }
   footer { position: absolute; inset-inline: 0; bottom: 22px; display: grid; place-items: center; }
-  .story footer { bottom: 58px; }
   footer img { width: 360px; display: block; }
 </style>
 </head>
-<body class="{{FORMATO}}">
+<body>
 <main>
-  <svg class="background" viewBox="0 0 1080 1920" aria-hidden="true">
+  <svg class="background" viewBox="0 0 1080 1350" aria-hidden="true">
     <defs>
       <linearGradient id="accent" x2="0" y2="1"><stop style="stop-color:var(--accent)"/><stop offset="1" style="stop-color:var(--middle)"/></linearGradient>
       <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="white" stroke-opacity=".23"/></pattern>
@@ -58,15 +51,12 @@
     <path d="M775 0H1080V345H662Q619 345 628 306Z" fill="url(#accent)"/>
     <path d="M922 0H1080V604L796 530Q748 517 769 479Z" fill="var(--deep)"/>
     <path d="M922 0H1080V604L796 530Q748 517 769 479Z" fill="url(#grid)"/>
-    <path class="feed-shape" d="M869 191L1080 358V1005L595 853Q554 830 578 795Z" fill="url(#accent)"/>
-    <path class="story-shape" d="M869 191L1080 358V1165L595 1013Q554 990 578 955Z" fill="url(#accent)"/>
+    <path d="M869 191L1080 358V1005L595 853Q554 830 578 795Z" fill="url(#accent)"/>
   </svg>
   <img class="portrait" src="retrato.png" alt="">
-  <svg class="foreground" viewBox="0 0 1080 1920" aria-hidden="true">
-    <path class="feed-shape" d="M1080 975L583 1180L554 1350H1080Z" fill="url(#accent)"/>
-    <path class="feed-shape" d="M1080 1084L810 1172Q786 1180 756 1180H276Q246 1180 221 1203L31 1350H1080Z" fill="var(--navy)"/>
-    <path class="story-shape" d="M1080 1135L583 1680L554 1920H1080Z" fill="url(#accent)"/>
-    <path class="story-shape" d="M1080 1430L810 1672Q786 1680 756 1680H276Q246 1680 221 1703L31 1920H1080Z" fill="var(--navy)"/>
+  <svg class="foreground" viewBox="0 0 1080 1350" aria-hidden="true">
+    <path d="M1080 975L583 1180L554 1350H1080Z" fill="url(#accent)"/>
+    <path d="M1080 1084L810 1172Q786 1180 756 1180H276Q246 1180 221 1203L31 1350H1080Z" fill="var(--navy)"/>
   </svg>
   <section class="info">
     <h1>Vaga de Estágio</h1>
