@@ -8,7 +8,7 @@ Este repositório reúne skills locais do Codex para tarefas recorrentes da Fund
 | --- | --- |
 | [`consultar-cpf-receita`](.agents/skills/consultar-cpf-receita/SKILL.md) | Consultar a situação cadastral de CPF no portal oficial da Receita Federal e registrar somente os dados minimizados. |
 | [`post-aniversario`](.agents/skills/post-aniversario/SKILL.md) | Criar a arte de aniversário de colaborador para o feed do Instagram usando o modelo oficial da FAEPEN. |
-| [`vagas-de-estagio`](.agents/skills/vagas-de-estagio/SKILL.md) | Criar a arte de feed e a legenda para divulgar vagas de estágio da FAEPEN no Instagram. |
+| [`vagas-de-estagio`](.agents/skills/vagas-de-estagio/SKILL.md) | Criar a arte de Stories e a legenda para divulgar vagas de estágio da FAEPEN no Instagram. |
 
 ## Estrutura
 
